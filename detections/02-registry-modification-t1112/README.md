@@ -36,13 +36,10 @@ Test modyfikuje wartość `HideFileExt` w kluczu:
 Wykrycie nastąpiło na poziomie **Sysmon Event ID 1** (utworzenie procesu), poprzez
 zarejestrowanie linii poleceń procesu `reg.exe` uruchomionego przez `cmd.exe`.
 
-## Wnioski i dalsze kroki
+## Inne obserwacje
 
 Sprawdzono też Sysmon Event ID 13 (RegistryEvent — bezpośrednia zmiana wartości
-rejestru) — **nie wygenerował żadnego zdarzenia**. Oznacza to, że obecna konfiguracja
-Sysmona monitoruje tworzenie procesów, ale nie same modyfikacje wartości rejestru.
-
-**Rekomendacja**: rozszerzyć konfigurację Sysmona o regułę `RegistryEvent`, aby
-uzyskać niezależną od analizy linii poleceń warstwę detekcji — przydatną np. gdy
-atakujący modyfikuje rejestr bezpośrednio przez API (Application Programming
-Interface), z pominięciem `reg.exe`.
+rejestru) — **nie wygenerował żadnego zdarzenia** dla tej zmiany. Weryfikacja
+konfiguracji Sysmona (`sysmon64 -c`) pokazała, że reguła `RegistryEvent` jest
+aktywna, ale z ustawieniem `onmatch="exclude"` — czyli loguje wszystkie zmiany
+rejestru poza tymi, które pasują do zdefiniowanych wykluczeń.

@@ -41,5 +41,5 @@ zdiagnozowałem i naprawiłem.
 
 ## Autor
 
-Maciej — kandydat na stanowisko SOC Analyst L1.
+Maciej Kojara
 Certyfikaty: CompTIA Network+, CompTIA Security+. Ukończona ścieżka TryHackMe SOC Level 1.
