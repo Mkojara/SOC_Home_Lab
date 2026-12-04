@@ -20,7 +20,7 @@ Domowy lab SOC (Security Operations Center) zbudowany w celu zdobycia praktyczne
 - Symulacja ataków narzędziem Atomic Red Team (testy mapowane na MITRE ATT&CK) oraz atak sieciowy z Kali
 - Weryfikacja, które zdarzenia wykrywają wbudowane reguły Wazuh, a gdzie są luki
 - Własna reguła detekcji w `local_rules.xml` dla przypadku, którego wbudowane reguły nie oznaczały (patrz #01)
-- Dokumentacja każdego przypadku: technika → symulacja → co zobaczyłem w Wazuh → luki i własne reguły → problemy i wnioski
+
 
 ## Scenariusze detekcji
 
