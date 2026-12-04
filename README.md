@@ -26,7 +26,7 @@ Domowy lab SOC (Security Operations Center) zbudowany w celu zdobycia praktyczne
 
 | # | Technika MITRE ATT&CK | Opis | Status |
 |---|---|---|---|
-| [01](detections/01-powershell-execution-t1059-001-15) | T1059.001 — PowerShell | Zakodowane polecenie (`-E`), test ART #15; wbudowane reguły + własna reguła dla rodzica `cmd.exe` | ✅ |
+| [01](detections/01-powershell-execution-t1059.001-15) | T1059.001 — PowerShell | Zakodowane polecenie (`-E`), test ART #15; wbudowane reguły + własna reguła dla rodzica `cmd.exe` | ✅ |
 | [02](detections/02-registry-modification-t1112) | T1112 — Modify Registry | Modyfikacja klucza rejestru przez `reg.exe` | ✅ |
 | [03](detections/03-scheduled-task-t1053-005) | T1053.005 — Scheduled Task | Utworzenie zaplanowanego zadania (persistence) | 🔜 |
 | [04](detections/04-credential-dumping-t1003-001) | T1003.001 — LSASS Memory | Próba zrzutu pamięci procesu LSASS | 🔜 |
