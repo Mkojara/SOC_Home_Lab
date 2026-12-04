@@ -1,9 +1,6 @@
 # Home Lab SOC — Wazuh Detection Engineering
 
-Domowy lab SOC (Security Operations Center) zbudowany w celu zdobycia praktycznego
-doświadczenia w monitorowaniu bezpieczeństwa, analizie logów i inżynierii detekcji
-(detection engineering) z wykorzystaniem Wazuh SIEM (Security Information and
-Event Management).
+Domowy lab SOC (Security Operations Center) zbudowany w celu zdobycia praktycznego doświadczenia w monitorowaniu bezpieczeństwa, analizie logów i inżynierii detekcji (detection engineering) z wykorzystaniem Wazuh SIEM (Security Information and Event Management).
 
 ## Architektura
 
@@ -13,31 +10,38 @@ Event Management).
 |---|---|---|
 | Wazuh Manager | SIEM — zbiera, analizuje logi, generuje alerty | Ubuntu Server |
 | Windows-Victim | Maszyna monitorowana (agent Wazuh + Sysmon) | Windows 11 |
-| Kali Linux | Maszyna atakująca (symulacja ataków) | Kali Linux |
+| Kali Linux | Maszyna atakująca (symulacja ataków sieciowych) | Kali Linux |
 
 ## Co zostało zrobione
 
 - Wdrożenie Wazuh Manager + Indexer + Dashboard (architektura all-in-one)
 - Instalacja i rejestracja agenta Wazuh na Windows 11
 - Konfiguracja Sysmon (System Monitor) do zbierania szczegółowej telemetrii procesów
-- Symulacja ataków narzędziem Atomic Red Team (testy mapowane na MITRE ATT&CK)
-- Dokumentacja każdego przypadku wykrycia w formacie: atak → oczekiwany efekt → co zaobserwowano → wnioski
+- Symulacja ataków narzędziem Atomic Red Team (testy mapowane na MITRE ATT&CK) oraz atak sieciowy z Kali
+- Weryfikacja, które zdarzenia wykrywają wbudowane reguły Wazuh, a gdzie są luki
+- Własna reguła detekcji w `local_rules.xml` dla przypadku, którego wbudowane reguły nie oznaczały (patrz #01)
+- Dokumentacja każdego przypadku: technika → symulacja → co zobaczyłem w Wazuh → luki i własne reguły → problemy i wnioski
 
 ## Scenariusze detekcji
 
 | # | Technika MITRE ATT&CK | Opis | Status |
 |---|---|---|---|
-| [01](detections/01-rdp-bruteforce) | T1110 — Brute Force | Atak słownikowy na RDP z Kali (Hydra + rockyou.txt) | ✅ |
+| [01](detections/01-powershell-execution-t1059-001) | T1059.001 — PowerShell | Zakodowane polecenie (`-E`), test ART #15; wbudowane reguły + własna reguła dla rodzica `cmd.exe` | ✅ |
 | [02](detections/02-registry-modification-t1112) | T1112 — Modify Registry | Modyfikacja klucza rejestru przez `reg.exe` | ✅ |
 | [03](detections/03-scheduled-task-t1053-005) | T1053.005 — Scheduled Task | Utworzenie zaplanowanego zadania (persistence) | 🔜 |
 | [04](detections/04-credential-dumping-t1003-001) | T1003.001 — LSASS Memory | Próba zrzutu pamięci procesu LSASS | 🔜 |
 | [05](detections/05-ingress-tool-transfer-t1105) | T1105 — Ingress Tool Transfer | Pobranie pliku z zewnątrz (C2) | 🔜 |
+| [06](detections/06-rdp-bruteforce-t1110) | T1110 — Brute Force | Atak słownikowy na RDP z Kali (Hydra + rockyou.txt) | 🔜 |
+
+## Struktura repozytorium
+
+- `detections/` — scenariusze detekcji (jeden folder = jedna technika)
+- `docs/` — diagram architektury
+- `troubleshooting/` — notatki z napotkanych problemów
 
 ## Napotkane problemy i jak je rozwiązałem
 
-Zobacz [troubleshooting/notes.md](troubleshooting/notes.md) — opis realnych problemów
-(np. zapełniony dysk, zła konfiguracja agenta, index pattern w dashboardzie) i jak je
-zdiagnozowałem i naprawiłem.
+Zobacz [troubleshooting/notes.md](troubleshooting/notes.md) — opis realnych problemów (np. zapełniony dysk, zła konfiguracja agenta, index pattern w dashboardzie) i jak je zdiagnozowałem i naprawiłem.
 
 ## Autor
 
