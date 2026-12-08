@@ -42,3 +42,27 @@
 - **Przyczyna**: indeks alertów zawiera wyłącznie zdarzenia dopasowane do reguły.
 - **Rozwiązanie**: w `/var/ossec/etc/ossec.conf` (sekcja `<global>`) ustawiono `<logall_json>yes</logall_json>`, zrestartowano `wazuh-manager` i utworzono index pattern `wazuh-archives-*` (pole czasu `timestamp`). Archiwa szybko rosną, więc po testach wraca się do `no`.
 
+
+## 8. Zapytanie `*schtasks*` nie znajdowało zdarzeń z testu (#03)
+
+- **Objaw**: zapytanie `data.win.eventdata.commandLine:*schtasks*` znalazło tylko jedno zdarzenie (ręczne `schtasks /Query` z konsoli), a nie zdarzenia z testu `schtasks /Create`.
+- **Przyczyna**: test Atomic Red Team wpisuje polecenie wielkimi literami (`SCHTASKS /Create ...`), a wildcardy w DQL rozróżniają wielkość liter (to samo co w punkcie 6).
+- **Rozwiązanie**: zapytanie `data.win.eventdata.commandLine:*SCHTASKS*` znalazło oba zdarzenia z testu. Pisownię w zapytaniu warto brać z `-ShowDetails` albo z rozwiniętego zdarzenia.
+
+## 9. Brak zdarzenia Security 4698 po utworzeniu zadania (#03)
+
+- **Objaw**: zadanie `spawn` zostało utworzone (`SUCCESS`), ale w dzienniku Security nie było zdarzenia 4698 ("utworzono zadanie harmonogramu"), więc nie było go też w Wazuh.
+- **Przyczyna**: audyt podkategorii "Other Object Access Events" miał ustawienie `No Auditing` (sprawdzone `auditpol /get /subcategory:"Other Object Access Events"`).
+- **Rozwiązanie**: `auditpol /set /subcategory:"Other Object Access Events" /success:enable /failure:enable`, potem ponowny test. Zdarzenie 4698 pojawiło się lokalnie, a w Wazuh dało alert reguły 60228. Audyt działa tylko od chwili włączenia, więc zdarzenia z wcześniejszych przebiegów nie powstały.
+
+## 10. `Get-WinEvent` zaraz po teście nie zwrócił zdarzenia (#03)
+
+- **Objaw**: odczyt zdarzeń 4698 uruchomiony w jednym bloku z testem zwrócił `No events were found that match the specified selection criteria`, mimo że test zakończył się `SUCCESS`.
+- **Przyczyna**: Przypuszczam że zdarzenie trafia do dziennika z krótkim opóźnieniem, a odczyt wykonał się za szybko.
+- **Rozwiązanie**: po uruchomieniu odczytu osobnym poleceniem zdarzenie było widoczne. Żeby w wyniku było tylko zdarzenie z danego przebiegu, przed testem zapisywałem czas (`$start = Get-Date`) i używałem filtra `StartTime=$start`.
+
+## 11. Wiele alertów z kilku przebiegów w jednym widoku (#03)
+
+- **Objaw**: zapytanie `*SCHTASKS*` z zakresem "Last 24 hours" zwróciło 10 trafień z kilku prób testu, co utrudniało zrobienie czytelnego zrzutu.
+- **Przyczyna**: test uruchamiałem kilka razy (m.in. przed i po włączeniu audytu), a każdy przebieg tworzy dwa procesy (`cmd.exe` i `schtasks.exe`), więc daje dwa alerty Sysmona.
+- **Rozwiązanie**: bezwzględny zakres czasu wokół jednego przebiegu (Show dates) oraz powtórzenie testu z `$start`, żeby zrzut z PowerShella i z Wazuh pokazywały to samo zdarzenie
