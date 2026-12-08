@@ -81,5 +81,3 @@ To samo zdarzenie w Wazuh:
   tworzenie zadania ani na zdarzenie 4698.
 - Zapytanie `*SCHTASKS*` znajduje zdarzenia z testu, a `*schtasks*` nie. Test wpisuje polecenie
   wielkimi literami, a wildcardy w DQL (Dashboard Query Language) rozróżniają wielkość liter.
-- Nie sprawdzano wariantu bez `schtasks.exe` (np. cmdlet `Register-ScheduledTask`)
-  ani dziennika `Microsoft-Windows-TaskScheduler/Operational`.
