@@ -52,7 +52,7 @@ auditpol /set /subcategory:"Other Object Access Events" /success:enable /failure
 
 *Rys. 2. Audyt przed (`No Auditing`) i po włączeniu (`Success and Failure`).*
 
-Po włączeniu audytu powtórzyłem test. Zdarzenia 4698 są widoczne w lokalnym dzienniku Security:
+Po włączeniu audytu uruchomiłem polecenie sprzątające `Cleanup` i powtórzyłem test. Zdarzenia 4698 są widoczne w lokalnym dzienniku Security:
 
 <img width="941" height="507" alt="03 - invoke po aduycji v2" src="https://github.com/user-attachments/assets/2e3398cb-698a-4084-9126-f3752f44e0d7" />
 
