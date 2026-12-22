@@ -66,3 +66,26 @@
 - **Objaw**: zapytanie `*SCHTASKS*` z zakresem "Last 24 hours" zwróciło 10 trafień z kilku prób testu, co utrudniało zrobienie czytelnego zrzutu.
 - **Przyczyna**: test uruchamiałem kilka razy (m.in. przed i po włączeniu audytu), a każdy przebieg tworzy dwa procesy (`cmd.exe` i `schtasks.exe`), więc daje dwa alerty Sysmona.
 - **Rozwiązanie**: bezwzględny zakres czasu wokół jednego przebiegu (Show dates) oraz powtórzenie testu z `$start`, żeby zrzut z PowerShella i z Wazuh pokazywały to samo zdarzenie
+
+## 12. Nowa konfiguracja Sysmona zastąpiła starą (#04)
+
+- **Objaw**: po wczytaniu `lsass.xml` pojawiły się zdarzenia Event ID 10, ale w tym pliku była tylko reguła dla LSASS.
+- **Przyczyna**: `sysmon64 -c <plik>` zastępuje całą konfigurację, a nie dopisuje reguł.
+- **Rozwiązanie**: regułę dla `lsass.exe` dodałem do kopii oryginalnej konfiguracji (`merged.xml`) i wczytałem ją. Aktywny plik pokazuje zdarzenie Sysmona Event ID 16.
+
+## 13. Test uruchomiony przy zezwolonym zagrożeniu w Defenderze (#04)
+
+- **Objaw**: `Get-MpPreference` pokazał dla zagrożenia `2147793100` (`Trojan:Win32/RundllLolBin.AF`) akcję `6` (zezwól).
+- **Przyczyna**: po pierwszej blokadzie kliknąłem zezwolenie i powtórzyłem test.
+- **Rozwiązanie**: `Remove-MpPreference -ThreatIDDefaultAction_Ids 2147793100` (usuwa wyjątek dla tego zagrożenia) i ponowny test.
+
+## 14. Wazuh nie pokazywał zdarzeń Defendera (#04)
+
+- **Objaw**: Defender zablokował test, a w `ossec.conf` agenta nie było jego dziennika.
+- **Rozwiązanie**: dodałem `localfile` dla `Microsoft-Windows-Windows Defender/Operational` i zrestartowałem agenta (`Restart-Service WazuhSvc`).
+
+## 15. Znowu pełny dysk na serwerze Wazuh (#04)
+
+- **Objaw**: brak nowych zdarzeń w Discover, a usługi miały status `active (running)`. W logu indexera `No space left on device`.
+- **Przyczyna**: dysk 25 GB zajęty w 100%. Najwięcej zajmowały `/var/ossec/queue/vd` (14 GB) i `vd_updater` (4 GB), czyli dane wykrywania podatności.
+- **Rozwiązanie**: powiększyłem dysk w VirtualBox do 75 GB, potem `sudo growpart /dev/sda 1` (powiększa partycję 1) i `sudo xfs_growfs /` (powiększa system plików). Po restarcie usług, w tym Filebeat, dane znów się pojawiły.
