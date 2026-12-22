@@ -17,7 +17,7 @@ test #2 ("Scheduled task Local") dla techniki T1053.005.
 Invoke-AtomicTest T1053.005 -TestNumbers 2
 ```
 
-Test tworzy zadanie `spawn`, które jednorazowo uruchomi `cmd.exe` o 20:10:
+Test tworzy zadanie `spawn`, które jednorazowo uruchomi `cmd.exe` o 20:10.
 
 ## Co zaobserwowano w Wazuh
 
