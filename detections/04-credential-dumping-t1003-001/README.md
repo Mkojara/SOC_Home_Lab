@@ -45,7 +45,7 @@ Test-Path "$env:TEMP\lsass-comsvcs.dmp"   # False
 agent.name:"Windows-Victim" and data.win.system.eventID:(1116 or 1117)
 ```
 
-![Zdarzenia Defendera 1116 i 1117 w Wazuh Discover](wazuh_defender.png)
+<img width="1910" height="915" alt="wazuh defender" src="https://github.com/user-attachments/assets/03d9827e-f911-4df2-910e-5b3cf27ff7ae" />
 
 | Czas | Event ID | Zagrożenie | `rule.id` | `rule.level` | Znaczenie |
 |---|---|---|---|---|---|
