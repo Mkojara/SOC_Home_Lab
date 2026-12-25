@@ -100,7 +100,7 @@ Ograniczenia:
 
 ## Triage
 
-- **Who :** `WmiPrvSE.exe` uruchomił `powershell.exe`. Konta jeszcze nie sprawdziłem (pole `data.win.eventdata.user`).
+- **Who :** `WmiPrvSE.exe` uruchomił `powershell.exe`.
 - **What :** PowerShell z poleceniem w Base64 (`-E`). Po zdekodowaniu to tylko `Write-Host` ze znacznikiem testowym.
 - **When :** 11:03:39.
 - **Where :** `Windows-Victim`.
