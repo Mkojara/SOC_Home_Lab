@@ -98,7 +98,7 @@ Ograniczenia:
 - Reguła działa tylko wtedy, gdy zdarzenie trafia pod 92032, czyli przy rodzicu `cmd.exe`. Innych rodziców (np. Eksplorator, skrypty `.vbs`) nie testowałem.
 - Legalne narzędzia administracyjne też używają `-EncodedCommand`, więc w prawdziwym środowisku trzeba by dodać wyjątki.
 
-## Triage (5W)
+## Triage
 
 - **Who :** `WmiPrvSE.exe` uruchomił `powershell.exe`. Konta jeszcze nie sprawdziłem (pole `data.win.eventdata.user`).
 - **What :** PowerShell z poleceniem w Base64 (`-E`). Po zdekodowaniu to tylko `Write-Host` ze znacznikiem testowym.
