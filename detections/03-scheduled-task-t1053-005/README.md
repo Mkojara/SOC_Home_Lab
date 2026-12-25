@@ -76,7 +76,7 @@ To samo zdarzenie w Wazuh:
 
 - **Who :** `powershell.exe` → `cmd.exe` → `schtasks.exe`.
 - **What :** utworzenie zadania `\spawn`, które ma uruchomić `cmd.exe`.
-- **When :** godziny utworzenia nie zapisałem (zadanie ustawione na 20:10).
+- **When :** `08.12.2026, 23:13:27`.
 - **Where :** `Windows-Victim`.
 - **Why :** mój test ART (Atomic Red Team).
 
