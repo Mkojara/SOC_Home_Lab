@@ -104,7 +104,7 @@ Ograniczenia:
 - **What :** PowerShell z poleceniem w Base64 (`-E`). Po zdekodowaniu to tylko `Write-Host` ze znacznikiem testowym.
 - **When :** 11:03:39.
 - **Where :** `Windows-Victim`.
-- **Why :** mój test ART (Atomic Red Team) #15.
+- **Why :** mój test ART (Atomic Red Team).
 
 **Ocena:** prawdziwe wykrycie, ale to mój test. Gdybym nie wiedział o teście, przekazałbym do L2 (druga linia).
 
