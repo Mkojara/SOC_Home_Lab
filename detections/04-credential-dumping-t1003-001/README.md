@@ -54,7 +54,7 @@ Sam Event ID (1116, 1117) mówi tylko, że coś się wydarzyło. Nazwę zagroże
 - **What :** próba zrzutu pamięci LSASS (Local Security Authority Subsystem Service). Defender ją zablokował.
 - **When :** 20:21:08.
 - **Where :** `Windows-Victim`.
-- **Why :** mój test ART (Atomic Red Team) #2.
+- **Why :** mój test ART (Atomic Red Team).
 
 **Ocena:** próba zablokowana i to mój test. Gdybym nie wiedział o teście, przekazałbym do L2 (druga linia) mimo blokady.
 
