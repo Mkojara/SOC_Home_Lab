@@ -1,12 +1,12 @@
 # Detekcja #01: PowerShell z zakodowanym poleceniem (T1059.001)
 
-## Technika
+## Technika MITRE ATT&CK
 
 - **ID**: [T1059.001](https://attack.mitre.org/techniques/T1059/001/) (Wazuh dopisał jeszcze [T1047](https://attack.mitre.org/techniques/T1047/), czyli WMI)
 - **Taktyka**: Execution
 - **O co chodzi**: atakujący często odpalają PowerShella z parametrem `-EncodedCommand` (albo skrótem `-E`), żeby ukryć polecenie w Base64 i utrudnić jego odczytanie.
 
-## Jak to zasymulowałem
+## Symulacja ataku
 
 Atomic Red Team, test #15 dla T1059.001 (`ATHPowerShellCommandLineParameter -EncodedCommand parameter variations`).
 
@@ -18,7 +18,7 @@ Invoke-AtomicTest T1059.001 -TestNumbers 15
 
 Test potrzebuje modułu `AtomicTestHarnesses` (funkcja `Out-ATHPowerShellCommandLineParameter`). Z dokumentacji tej funkcji wynika, że uruchamia ona wygenerowaną komendę przez WMI (`Win32_Process.Create`), dlatego rodzicem procesu z `-E` jest `WmiPrvSE.exe`.
 
-## Co zobaczyłem w Wazuh
+## Co zaobserwowano w Wazuh
 
 Zacząłem od wszystkich procesów PowerShell na maszynie (indeks `wazuh-archives-*`):
 
@@ -98,7 +98,7 @@ Ograniczenia:
 - Reguła działa tylko wtedy, gdy zdarzenie trafia pod 92032, czyli przy rodzicu `cmd.exe`. Innych rodziców (np. Eksplorator, skrypty `.vbs`) nie testowałem.
 - Legalne narzędzia administracyjne też używają `-EncodedCommand`, więc w prawdziwym środowisku trzeba by dodać wyjątki.
 
-## Z czym miałem problem i czego się nauczyłem
+## Inne obserwacje
 
 - **Pierwszy test niczego nie wykrył.** Polecenie wykonało się bez błędu, a w Wazuh był tylko ogólny alert poziomu 4 dla wrappera. Dopiero `-CheckPrereqs` pokazał brak modułu `AtomicTestHarnesses` który trzeba dodatkowo zaimportować.
 - **Defender zablokował część modułu** (`DumpLSASS.ps1`) przy imporcie. Import był częściowy, ale funkcja do testu 15 działała.
