@@ -40,7 +40,7 @@ zarejestrowanie linii poleceń procesu `reg.exe` uruchomionego przez `cmd.exe`.
 
 - **Who :** `cmd.exe` uruchomił `reg.exe`.
 - **What :** ustawienie `HideFileExt` na `1`, czyli ukrywanie rozszerzeń plików.
-- **When :** godziny nie zapisałem.
+- **When :** `30.11.2026, 21:37:55`.
 - **Where :** `Windows-Victim`.
 - **Why :** mój test ART (Atomic Red Team).
 
