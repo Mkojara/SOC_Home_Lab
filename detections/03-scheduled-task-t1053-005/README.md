@@ -78,7 +78,7 @@ To samo zdarzenie w Wazuh:
 - **What :** utworzenie zadania `\spawn`, które ma uruchomić `cmd.exe`.
 - **When :** godziny utworzenia nie zapisałem (zadanie ustawione na 20:10).
 - **Where :** `Windows-Victim`.
-- **Why :** mój test ART (Atomic Red Team) #2.
+- **Why :** mój test ART (Atomic Red Team).
 
 **Ocena:** prawdziwe wykrycie, ale to mój test. Gdybym nie wiedział o teście, przekazałbym do L2 (druga linia).
 
