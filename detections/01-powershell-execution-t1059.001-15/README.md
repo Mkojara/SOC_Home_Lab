@@ -108,8 +108,6 @@ Ograniczenia:
 
 **Ocena:** prawdziwe wykrycie, ale to mój test. Gdybym nie wiedział o teście, przekazałbym do L2 (druga linia).
 
-**Do sprawdzenia:** procesy potomne: `data.win.eventdata.parentProcessGuid:"<processGuid z alertu>"`
-
 ## Inne obserwacje
 
 - **Pierwszy test niczego nie wykrył.** Polecenie wykonało się bez błędu, a w Wazuh był tylko ogólny alert poziomu 4 dla wrappera. Dopiero `-CheckPrereqs` pokazał brak modułu `AtomicTestHarnesses` który trzeba dodatkowo zaimportować.
