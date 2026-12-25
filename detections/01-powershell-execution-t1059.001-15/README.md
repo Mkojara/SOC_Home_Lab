@@ -98,6 +98,18 @@ Ograniczenia:
 - Reguła działa tylko wtedy, gdy zdarzenie trafia pod 92032, czyli przy rodzicu `cmd.exe`. Innych rodziców (np. Eksplorator, skrypty `.vbs`) nie testowałem.
 - Legalne narzędzia administracyjne też używają `-EncodedCommand`, więc w prawdziwym środowisku trzeba by dodać wyjątki.
 
+## Triage (5W)
+
+- **Who (kto):** `WmiPrvSE.exe` uruchomił `powershell.exe`. Konta jeszcze nie sprawdziłem (pole `data.win.eventdata.user`).
+- **What (co):** PowerShell z poleceniem w Base64 (`-E`). Po zdekodowaniu to tylko `Write-Host` ze znacznikiem testowym.
+- **When (kiedy):** 11:03:39.
+- **Where (gdzie):** `Windows-Victim`.
+- **Why (dlaczego):** mój test ART (Atomic Red Team) #15.
+
+**Ocena:** prawdziwe wykrycie, ale to mój test. Zamykam. Gdybym nie wiedział o teście, przekazałbym do L2 (druga linia).
+
+**Do sprawdzenia:** procesy potomne: `data.win.eventdata.parentProcessGuid:"<processGuid z alertu>"`
+
 ## Inne obserwacje
 
 - **Pierwszy test niczego nie wykrył.** Polecenie wykonało się bez błędu, a w Wazuh był tylko ogólny alert poziomu 4 dla wrappera. Dopiero `-CheckPrereqs` pokazał brak modułu `AtomicTestHarnesses` który trzeba dodatkowo zaimportować.
