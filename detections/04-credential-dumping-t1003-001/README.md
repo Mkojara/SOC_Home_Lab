@@ -47,8 +47,8 @@ Zagrożenie to `HackTool:PowerShell/Lsassdump.A`, a plik trafił do kwarantanny.
 
 ## Inne obserwacje
 
-- Zapytanie `data.win.eventdata.commandLine:*comsvcs*` zwróciło 2 alerty z `powershell.exe`,
-  w tym jeden z tej samej sekundy co wykrycie Defendera (20:21:08).
-- Reguła 92900 (poziom 12, "possible credential dump") alarmowała o dostępie do `lsass.exe` przez
-  `MsMpEng.exe` (Defender) i `svchost.exe`. To normalne procesy Windows, więc te alerty wyglądają
-  na fałszywe alarmy. W przejrzanych alertach nie było dostępu z `rundll32.exe`, którego używa test.
+<img width="1901" height="853" alt="Rull 92900" src="https://github.com/user-attachments/assets/326cf311-7d66-4100-89eb-d4f7bbddf533" />
+
+- Reguła 92900 (poziom 12, "possible credential dump") alarmowała wielokrotnie o dostępie do `lsass.exe`
+przez `MsMpEng.exe` (Defender) i `svchost.exe`. To normalne procesy Windows, więc te alerty wyglądają
+na fałszywe alarmy. Taki szum utrudnia zauważenie prawdziwego ataku.
