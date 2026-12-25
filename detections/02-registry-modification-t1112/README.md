@@ -36,6 +36,16 @@ Test modyfikuje wartość `HideFileExt` w kluczu:
 Wykrycie nastąpiło na poziomie **Sysmon Event ID 1** (utworzenie procesu), poprzez
 zarejestrowanie linii poleceń procesu `reg.exe` uruchomionego przez `cmd.exe`.
 
+## Triage
+
+- **Who :** `cmd.exe` uruchomił `reg.exe`.
+- **What :** ustawienie `HideFileExt` na `1`, czyli ukrywanie rozszerzeń plików.
+- **When :** godziny nie zapisałem.
+- **Where :** `Windows-Victim`.
+- **Why :** mój test ART (Atomic Red Team) #1.
+
+**Ocena:** prawdziwa zmiana w rejestrze, ale to mój test. Gdybym nie wiedział o teście, sprawdziłbym, kto ją zrobił.
+
 ## Inne obserwacje
 
 Sprawdzono też Sysmon Event ID 13 (RegistryEvent — bezpośrednia zmiana wartości
