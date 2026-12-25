@@ -40,10 +40,13 @@ Potem powtórzyłem test.
 | Pole | Wykrycie | Reakcja |
 |---|---|---|
 | `data.win.system.eventID` | `1116` | `1117` |
+| `data.win.eventdata.threatName` | `HackTool:PowerShell/Lsassdump.A` | `HackTool:PowerShell/Lsassdump.A` |
 | `rule.id` | `62123` | `62124` |
 | `rule.level` | `12` | `3` |
+| Co to znaczy | Defender wykrył zagrożenie | Defender poddał je kwarantannie |
 
-Zagrożenie to `HackTool:PowerShell/Lsassdump.A`, a plik trafił do kwarantanny.
+Sam Event ID (1116, 1117) mówi tylko, że coś się wydarzyło. Nazwę zagrożenia podaje osobne pole
+`threatName` w tym samym zdarzeniu.
 
 ## Inne obserwacje
 
