@@ -72,6 +72,16 @@ To samo zdarzenie w Wazuh:
 | `rule.level` | `4` |
 | `rule.description` | `A scheduled task was created` |
 
+## Triage
+
+- **Who :** `powershell.exe` → `cmd.exe` → `schtasks.exe`.
+- **What :** utworzenie zadania `\spawn`, które ma uruchomić `cmd.exe`.
+- **When :** godziny utworzenia nie zapisałem (zadanie ustawione na 20:10).
+- **Where :** `Windows-Victim`.
+- **Why :** mój test ART (Atomic Red Team) #2.
+
+**Ocena:** prawdziwe wykrycie, ale to mój test. Gdybym nie wiedział o teście, przekazałbym do L2 (druga linia).
+
 ## Inne obserwacje
 
 - Zrzut z Sysmona (Rys. 1) pochodzi z pierwszego przebiegu testu, a zrzuty ze zdarzeniem 4698
